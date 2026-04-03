@@ -1,6 +1,13 @@
 #!/bin/bash
 set -e
 
+# --- 0. Start SSH daemon (systemctl is mocked, so start directly) ---
+if command -v sshd &>/dev/null; then
+    mkdir -p /run/sshd
+    /usr/sbin/sshd
+    echo "sshd started."
+fi
+
 # --- 1. Variables ---
 TARGET_USER="user"
 HOME_DIR="/home/$TARGET_USER"
